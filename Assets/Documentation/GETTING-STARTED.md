@@ -66,10 +66,12 @@ You'll also see an overlay that sits on top of your VR controllers, one for each
 
 
 # 4. Configure your bindings
-Elite Dangerous uses an XML file called _Custom.4.0.binds_ to manage the bindings that you've configured.
+Elite Dangerous uses an XML file called _Custom.4.2.binds_ to manage the bindings that you've configured.
 This file is located at **%AppData%/Local/Frontier Developments/Elite Dangerous/Options/Bindings**
 
-At this time, the easiest thing to do is use a copy of the Custom.4.0.binds file from this project. Just save a backup of your old version and paste it into the game directory. You can then use the game interface to make edits to any other controls.
+The easiest way to start is with the recommended EVRC bindings. Close Elite Dangerous, open the Bindings tab in the overlay's desktop window, and press "Use Default?". This copies _EVRC.4.2.binds_ into the folder above and selects the EVRC preset for you. Your existing presets stay in the folder, and you can switch back in the game's control options.
+
+You can also copy _EVRC.4.2.binds_ from the download into that folder yourself, then choose the EVRC preset in the game. You can then use the game interface to make edits to any other controls.
 
 **Default bindings**
 |                   	| Throttle Side        	| Joystick Side    	|
