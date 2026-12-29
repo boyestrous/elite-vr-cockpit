@@ -127,6 +127,10 @@ namespace EVRC.Core.Overlay
             OpenVR.Shutdown();
             SteamVR.SafeDispose();
 
+            // Make SteamVR look up the controller actions again on the next start
+            SteamVR.initializedState = SteamVR.InitializedStates.None;
+            SteamVR_Input.initialized = false;
+
             DeinitializeLoader();
         }
 

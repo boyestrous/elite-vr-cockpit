@@ -10,6 +10,7 @@ namespace EVRC.Core.Overlay
         {
             SteamVR_Events.Initialized.Listen(OnRuntimeInitialized);
             SteamVR_Events.System(EVREventType.VREvent_SeatedZeroPoseReset).Listen(OnSeatedZeroPoseReset);
+            SteamVR_Events.System(EVREventType.VREvent_StandingZeroPoseReset).Listen(OnStandingZeroPoseReset);
             // Also reset on dashboard exit
             // For some reason we don't receive VREvent_SeatedZeroPoseReset when the dashboard is open
             SteamVR_Events.System(EVREventType.VREvent_DashboardDeactivated).Listen(OnSeatedZeroPoseReset);
@@ -21,6 +22,7 @@ namespace EVRC.Core.Overlay
         {
             SteamVR_Events.Initialized.Remove(OnRuntimeInitialized);
             SteamVR_Events.System(EVREventType.VREvent_SeatedZeroPoseReset).Remove(OnSeatedZeroPoseReset);
+            SteamVR_Events.System(EVREventType.VREvent_StandingZeroPoseReset).Remove(OnStandingZeroPoseReset);
             SteamVR_Events.System(EVREventType.VREvent_DashboardDeactivated).Remove(OnSeatedZeroPoseReset);
         }
 
@@ -34,6 +36,16 @@ namespace EVRC.Core.Overlay
 
         private void OnSeatedZeroPoseReset(VREvent_t ev)
         {
+            RecalculateOrigin();
+        }
+
+        /// <summary>
+        /// SteamVR's recenter can move only the standing position, which leaves the seated height where it was.
+        /// The cockpit is seated, so move the seated position to the headset as well.
+        /// </summary>
+        private void OnStandingZeroPoseReset(VREvent_t ev)
+        {
+            OpenVR.Chaperone?.ResetZeroPose(ETrackingUniverseOrigin.TrackingUniverseSeated);
             RecalculateOrigin();
         }
 

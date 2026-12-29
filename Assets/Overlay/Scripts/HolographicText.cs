@@ -65,7 +65,12 @@ namespace EVRC.Core.Overlay
         void Update()
         {
             var overlay = OpenVR.Overlay;
-            if (overlay == null) return;
+            if (overlay == null)
+            {
+                // SteamVR was stopped, so the old handle won't work after a restart
+                handle = OpenVR.k_ulOverlayHandleInvalid;
+                return;
+            }
 
             if (handle == OpenVR.k_ulOverlayHandleInvalid)
             {
