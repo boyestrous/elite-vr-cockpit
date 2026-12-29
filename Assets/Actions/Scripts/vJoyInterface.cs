@@ -86,11 +86,17 @@ namespace EVRC.Core.Actions
         {
             currentStatus = status;
 
+            string helpText = VJoyState.GetHelpText(status);
+            if (helpText.Length > 0)
+            {
+                Debug.LogError(helpText, this);
+            }
+
             // These are assigned on the [vJoy] prefab. They are empty when OverlayUtils.Singleton
             // had to create this component because the open scene has no [vJoy] object.
             if (vJoyState == null || vJoyStatusChange == null)
             {
-                Debug.LogErrorFormat(this, "vJoy status is {0}, but '{1}' in scene '{2}' has no vJoyState or vJoyStatusChange assigned. Open Assets/Scenes/EVRC.unity, or add the [vJoy] prefab to this scene.", status, name, gameObject.scene.name);
+                Debug.LogErrorFormat(this, "Setup problem in the Unity project: vJoy status is {0}, but '{1}' in scene '{2}' has no vJoyState or vJoyStatusChange assigned. Open Assets/Scenes/EVRC.unity, or add the [vJoy] prefab to this scene.", status, name, gameObject.scene.name);
                 return;
             }
 

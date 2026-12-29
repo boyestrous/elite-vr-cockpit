@@ -1,4 +1,5 @@
 using EVRC.Core;
+using EVRC.Core.Actions;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -13,6 +14,8 @@ namespace EVRC.Desktop
         [Description("Icon for tabs with errors")]
         public Texture2D errorIconTexture;
         public Color errorIconColor;
+        [Description("Used to block the start button until vJoy is installed")]
+        [SerializeField] VJoyState vJoyState;
         
 
 
@@ -24,6 +27,8 @@ namespace EVRC.Desktop
         private List<MainViewTab> preCheckTabs;
         public List<PreCheck> tabsWithErrors;
         public List<VisualElement> errorIcons; // Track all of the icons currently on tabs
+        private VisualElement vJoyNotice;
+        private const string vJoySetupGuideUrl = "https://github.com/boyestrous/elite-vr-cockpit/blob/main/Assets/Documentation/GETTING-STARTED.md#1-vjoy";
 
 
         struct MainViewTab
@@ -41,9 +46,49 @@ namespace EVRC.Desktop
             }
             root = parentUIDocument.rootVisualElement;
 
+            vJoyNotice = root.Q<VisualElement>("vjoy-notice");
+            root.Q<Button>("vjoy-guide-button").clicked += OpenVJoySetupGuide;
+            root.Q<Button>("vjoy-retry-button").clicked += RetryVJoy;
+            vJoyState.gameEvent.Event += OnVJoyStatusChanged;
+            OnVJoyStatusChanged();
+
             Debug.Log("Finding PreCheck scripts in child hierarchy");
 
             _ = CoreUtils.DelayAndExecute(FindPreCheckScripts, 1);
+        }
+
+        private void OnDisable()
+        {
+            vJoyState.gameEvent.Event -= OnVJoyStatusChanged;
+        }
+
+        private bool VJoyIsMissing => vJoyState.vJoyStatus == VJoyStatus.NotInstalled;
+
+        /// <summary>
+        /// Show the user how to fix vJoy, and keep the start button disabled while it isn't installed
+        /// </summary>
+        private void OnVJoyStatusChanged()
+        {
+            string helpText = VJoyState.GetHelpText(vJoyState.vJoyStatus);
+            root.Q<Label>("vjoy-notice-text").text = helpText;
+            vJoyNotice.style.display = helpText.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+
+            // The start button isn't found until FindPreCheckScripts runs, which also sets its state
+            if (startStopButton != null && tabsWithErrors != null)
+            {
+                SetStartButtonState();
+            }
+        }
+
+        private void OpenVJoySetupGuide()
+        {
+            Application.OpenURL(vJoySetupGuideUrl);
+        }
+
+        private void RetryVJoy()
+        {
+            // vJoyInterface disables itself when it can't connect. Enabling it runs all of its checks again.
+            vJoyInterface.instance.enabled = true;
         }
 
         public void FindPreCheckScripts()
@@ -107,7 +152,7 @@ namespace EVRC.Desktop
 
         private void SetStartButtonState()
         {
-            startStopButton.SetPreLaunchStatus(tabsWithErrors.Count > 0);
+            startStopButton.SetPreLaunchStatus(tabsWithErrors.Count > 0 || VJoyIsMissing);
         }
 
         private void OnPreCheckStateChanged()
