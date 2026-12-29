@@ -31,12 +31,12 @@ namespace EVRC.Desktop
         public void ShouldShowButton(string bindingsName)
         {
             if (bindings == null) return;
-            if (string.IsNullOrEmpty(bindingsName)) return;
-            if (Paths.StartPresetPath == null) return;
             if (recommendedBindingsArea == null) return;
 
-            // Only show this button if the bindingsName is not EVRC
-            recommendedBindingsArea.style.display = bindings.startPreset != "EVRC" ? DisplayStyle.Flex : DisplayStyle.None;
+            // Hide this button only when the EVRC bindings are already loaded
+            bool show = string.IsNullOrEmpty(bindingsName) || bindings.startPreset != "EVRC";
+            recommendedBindingsArea.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            recommendedBindingsButton.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
         }
         void LaunchModal()
         {
@@ -60,6 +60,13 @@ namespace EVRC.Desktop
             Vector2 listViewCenter = new Vector2(listViewPosition.x + (listViewSize.x / 2f),
                                                  listViewPosition.y + (listViewSize.y / 2f));
 
+            // The list has no size while it's hidden, so center the 400x200 modal in the window instead
+            if (listViewElement.resolvedStyle.display == DisplayStyle.None)
+            {
+                Rect window = parentUIDocument.rootVisualElement.contentRect;
+                listViewCenter = new Vector2((window.width - 400f) / 2f, (window.height - 200f) / 2f);
+            }
+
             // Set the position of modalUI
             modalUI.style.position = Position.Absolute;
             modalUI.style.left = listViewCenter.x;
@@ -70,7 +77,8 @@ namespace EVRC.Desktop
 
         private void Submit()
         {
-            string sourceFileName = "EVRC.4.1.binds";
+            string sourceFileName = Path.GetFileName(Paths.BindingsTemplatePath);
+            Directory.CreateDirectory(Paths.CustomBindingsFolder);
 
             string destinationFile = Path.Combine(Paths.CustomBindingsFolder, sourceFileName);
             // Check if the destination file exists

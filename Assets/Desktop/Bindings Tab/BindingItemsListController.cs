@@ -99,6 +99,8 @@ namespace EVRC.Desktop
             validToggleElement.RegisterValueChangedCallback(OnValidToggleChange);
             errorsToggleElement.RegisterValueChangedCallback(OnErrorsToggleChange);
             reloadButtonElement.RegisterCallback<ClickEvent>(OnReloadButtonPressed);
+            // The Reload button is hidden along with the list when there are no bindings
+            root.Q<Button>("check-bindings-button").clicked += requestBindingsReloadEvent.Raise;
 
             
             List<BindingItem> notLoadedList = new List<BindingItem>();
@@ -152,7 +154,7 @@ namespace EVRC.Desktop
             allErrorBindings.AddRange(requiredBindingsController.problemList);
             allErrorBindings.AddRange(exclusiveBindingsController.problemList);
 
-            hasErrors = allErrorBindings.Count > 0;
+            hasErrors = !bindings.ready || allErrorBindings.Count > 0;
 
             FilterList();
         }    
@@ -166,7 +168,7 @@ namespace EVRC.Desktop
             //Get a list of controlButtons that are configured by the player and have no active bindings
             List<EDControlButton> holoMissing = controlButtons
                 .Select(button => assetCatalog.GetByName(button.type))
-                .Where(button => bindings.buttonBindings[button.GetControl()].HasKeyboardKeybinding == false && bindings.buttonBindings[button.GetControl()].HasVJoyKeybinding == false)
+                .Where(button => !bindings.HasKeyboardKeybinding(button.GetControl()) && !bindings.HasVJoyKeybinding(button.GetControl()))
                 .Select(asset => asset.GetControl())
                 .ToList();
 
