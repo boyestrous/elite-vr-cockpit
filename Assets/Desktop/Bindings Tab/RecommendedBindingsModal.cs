@@ -70,7 +70,8 @@ namespace EVRC.Desktop
 
         private void Submit()
         {
-            string sourceFileName = "EVRC.4.1.binds";
+            string sourceFileName = Path.GetFileName(Paths.BindingsTemplatePath);
+            Directory.CreateDirectory(Paths.CustomBindingsFolder);
 
             string destinationFile = Path.Combine(Paths.CustomBindingsFolder, sourceFileName);
             // Check if the destination file exists

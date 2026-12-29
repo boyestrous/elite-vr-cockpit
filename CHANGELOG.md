@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+- Support the 4.2 bindings files that current versions of Elite Dangerous write. The overlay now loads the newest version of your preset instead of a fixed list of versions
+- Recognize the system colonisation, scan neutraliser, on-foot emote and other controls that were missing
+- Update the recommended bindings to EVRC.4.2.binds, and include them in the release so the replace button works
+- Use the ship preset when General, Ship, SRV and On Foot use different presets
+- Switching presets no longer needs a restart of the overlay
+- Fix an error on launch when no bindings file can be found
+
 ## [0.9.5] - 2023-08-07
 - FSS Mode now completely operational
   - Left thumbstick/trackpad for Tune (left-right) & Zoom (up-down)

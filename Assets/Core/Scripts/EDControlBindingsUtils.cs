@@ -355,23 +355,19 @@ namespace EVRC.Core
 
         public static void UpdateStartPreset(string newPresetName)
         {
-            string content;
-            string startPresetFileName = Path.GetFileName(Paths.StartPresetPath);
-            if (startPresetFileName == "StartPreset.4.start")
+            string startPresetPath = Paths.StartPresetPath;
+            if (startPresetPath == "")
             {
-                // Create an array of four identical lines
-                content = string.Join("\n", new string[] { newPresetName, newPresetName, newPresetName, newPresetName });
+                // The game hasn't saved a preset yet, so create the file it would use
+                startPresetPath = Path.Combine(Paths.CustomBindingsFolder, "StartPreset.4.start");
+            }
 
-                // Write the lines to the file
-            }
-            else if (startPresetFileName == "StartPreset.start") {
-                content = newPresetName;
-            }
-            else
-            {
-                content = Paths.BindingNameFromStartPreset;
-            }
-            File.WriteAllText(Paths.StartPresetPath, content);
+            // StartPreset.4.start has one line each for General, Ship, SRV and On Foot
+            string content = Path.GetFileName(startPresetPath) == "StartPreset.start"
+                ? newPresetName
+                : string.Join("\n", Enumerable.Repeat(newPresetName, 4));
+
+            File.WriteAllText(startPresetPath, content);
         }
 
         public static string EDControlFriendlyName(EDControlButton button)

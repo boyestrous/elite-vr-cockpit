@@ -20,6 +20,7 @@ namespace EVRC.Core
 
         private string bindingsFile;
         private string bindingsPath;
+        private bool usesCustomPath;
 
         private void OnEnable()
         {
@@ -36,7 +37,7 @@ namespace EVRC.Core
         private void SetBindingsFile()
         {
             bindingsFile = Paths.ControlBindingsPath;
-            bindingsPath = Path.GetDirectoryName(bindingsFile);
+            bindingsPath = Paths.CustomBindingsFolder;
             controlBindingsState.bindingsFilePath = bindingsFile;
             controlBindingsState.bindingsFileName = Path.GetFileName(bindingsFile);
             controlBindingsState.startPresetFileName = Paths.StartPresetPath;
@@ -48,6 +49,7 @@ namespace EVRC.Core
         /// <param name="path"></param>
         internal void SetBindingsFile(string path)
         {
+            usesCustomPath = true;
             bindingsFile = path;
             bindingsPath = Path.GetDirectoryName(bindingsFile);
         }
@@ -58,7 +60,16 @@ namespace EVRC.Core
          */
         public void LoadControlBindings()
         {
-            if (bindingsFile == null) SetBindingsFile();
+            // Look again on every load. The preset or the newest file may have changed.
+            if (!usesCustomPath) SetBindingsFile();
+
+            if (string.IsNullOrEmpty(bindingsFile))
+            {
+                controlBindingsState.buttonBindings.Clear();
+                controlBindingsState.ready = false;
+                return;
+            }
+
             Debug.LogFormat($"Reading keyboard bindings from {bindingsFile}");
 
             controlBindingsState.buttonBindings.Clear();
@@ -74,6 +85,12 @@ namespace EVRC.Core
         private void WatchControlBindings()
         {
             UnwatchControlBindings();
+
+            if (!Directory.Exists(bindingsPath))
+            {
+                Debug.LogWarning($"Bindings folder does not exist yet: {bindingsPath}");
+                return;
+            }
 
             Debug.LogFormat($"Watching for changes to control bindings in {bindingsPath}");
 
@@ -93,7 +110,7 @@ namespace EVRC.Core
             {
                 Path = bindingsPath,
                 NotifyFilter = NotifyFilters.LastWrite,
-                Filter = Path.GetFileName(Paths.StartPresetPath)
+                Filter = "StartPreset*.start"
             };
             startPresetFileWatcher.Created += OnBindsChange;
             startPresetFileWatcher.Changed += OnBindsChange;

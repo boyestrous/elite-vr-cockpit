@@ -82,12 +82,13 @@ public class ControlBindingsManagerTests
             }
         }
 
+        // Listen before saving, because the watcher can fire before the next line runs
+        bool eventInvoked = false;
+        bindingsChangedEvent.Event += () => eventInvoked = true;
+
         // Act
         doc.Save(tempBindingsPath); // should kick off a re-read of the bindings
         // yield return null;
-
-        bool eventInvoked = false;
-        bindingsChangedEvent.Event += () => eventInvoked = true;
 
         Assert.That(
             () => eventInvoked,

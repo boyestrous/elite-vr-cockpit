@@ -387,6 +387,42 @@
             QuickCommsPanel_Humanoid,
             HumanoidOpenAccessPanelButton,
             HumanoidConflictContextualUIButton,
+            // Append new values at the end only. Unity assets store these as integers, so inserting or
+            // removing one shifts every binding after it.
+            // Missing from the Custom.4.1 additions
+            BlockMouseDecay,
+            PhotoCameraToggle_Humanoid,
+            HumanoidSwitchWeapon,
+            HumanoidUtilityWheelCycleMode,
+            HumanoidEmoteSlot1,
+            HumanoidEmoteSlot2,
+            HumanoidEmoteSlot3,
+            HumanoidEmoteSlot4,
+            HumanoidEmoteSlot5,
+            HumanoidEmoteSlot6,
+            HumanoidEmoteSlot7,
+            HumanoidEmoteSlot8,
+            // Custom.4.2 additions (system colonisation)
+            TriggerColonisationModule,
+            PlaceSettlement,
+            ChangeConstructionOption,
+            RotateSettlementLeft,
+            RotateSettlementRight,
+            ExitSettlementPlacementCamera,
+            MovePlacementCamForward,
+            MovePlacementCamBackwards,
+            MovePlacementCamRight,
+            MovePlacementCamLeft,
+            MovePlacementCamUp,
+            MovePlacementCamDown,
+            PitchPlacementCameraUp,
+            PitchPlacementCameraDown,
+            YawPlacementCameraRight,
+            YawPlacementCameraLeft,
+            PlacementCamSpeedInc,
+            PlacementCamSpeedDec,
+            // Added to Custom.4.2 by the Law & Disorder update (December 2026)
+            TriggerScanNeutraliser,
     }
     
 }

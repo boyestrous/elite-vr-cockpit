@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace EVRC.Core
@@ -91,21 +93,33 @@ namespace EVRC.Core
         public static string ExportedLogFileName = Path.Combine(ExportedLogFolderPath, "ExportedLogs_"+ DateTime.Now.ToString("yyyyMMdd_HHmmss")+".log");
 
         public static string BindingNameFromStartPreset
-            => GetBindingNameFromStartPresetFile();
+            => GetBindingNamesFromStartPresetFile()[0];
 
-        public static string GetBindingNameFromStartPresetFile()
+        private static List<string> GetBindingNamesFromStartPresetFile()
         {
-            string startPreset = File.Exists(StartPresetPath) ? File.ReadAllText(StartPresetPath) : "";
+            string path = StartPresetPath;
+            return ParseStartPreset(File.Exists(path) ? File.ReadAllText(path) : "");
+        }
 
-            if ((startPreset ?? "").Trim() == "")
-                startPreset = "Custom";
-            else
-            {
-                string[] splitPreset = startPreset.Split(new string[] { "\n" }, StringSplitOptions.None);
-                startPreset = splitPreset[0];
-            }
+        /// <summary>
+        /// Lists the presets named in a StartPreset file, in the order we should look for them.
+        /// </summary>
+        /// <remarks>
+        /// StartPreset.4.start has one preset per line: General, Ship, SRV, On Foot. The lines can differ.
+        /// The overlay reads a single file, so the ship preset goes first. StartPreset.start has one line.
+        /// </remarks>
+        internal static List<string> ParseStartPreset(string content)
+        {
+            List<string> names = (content ?? "")
+                .Split('\n')
+                .Select(line => line.Trim())
+                .Where(line => line != "")
+                .ToList();
 
-            return startPreset;
+            if (names.Count == 0) return new List<string> { "Custom" };
+            if (names.Count > 1) names.Insert(0, names[1]);
+
+            return names.Distinct().ToList();
         }
 
         public static string DesktopUIDocumentsPath
@@ -142,39 +156,58 @@ namespace EVRC.Core
             return overlayStateFilePath;
         }
 
-        public static string BindingsTemplatePath = Path.Combine(Application.dataPath, "Documentation", "EVRC.4.1.binds");
+        public static string BindingsTemplatePath = Path.Combine(Application.dataPath, "Documentation", "EVRC.4.2.binds");
 
         public static string ControlBindingsPath
             => GetFirstValidControlBindingsPath();
 
+        /// <summary>
+        /// The game's built-in presets. Only known once Elite Dangerous is running.
+        /// </summary>
+        public static string ControlSchemesFolder;
+
         public static string GetFirstValidControlBindingsPath()
         {
-            string returnBindingsPath = "";
-
-            if (controlBindingsPaths.Count == 0)
+            foreach (string presetName in GetBindingNamesFromStartPresetFile())
             {
-                // Seed the path list if empty
-                controlBindingsPaths.Add(Path.Combine(CustomBindingsFolder, BindingNameFromStartPreset + ".4.1.binds"));
-                controlBindingsPaths.Add(Path.Combine(CustomBindingsFolder, BindingNameFromStartPreset + ".4.0.binds"));
-                controlBindingsPaths.Add(Path.Combine(CustomBindingsFolder, BindingNameFromStartPreset + ".3.0.binds"));
-                controlBindingsPaths.Add(Path.Combine(CustomBindingsFolder, BindingNameFromStartPreset + ".2.0.binds"));
-                controlBindingsPaths.Add(Path.Combine(CustomBindingsFolder, BindingNameFromStartPreset + ".1.8.binds"));
-            }
-
-            // Find the first valid entry and return it.
-            foreach (var bindingsPath in controlBindingsPaths)
-            {
-                if (File.Exists(bindingsPath))
-                {
-                    return bindingsPath;
-                }
+                string bindingsPath = FindBindingsFile(CustomBindingsFolder, ControlSchemesFolder, presetName);
+                if (bindingsPath != null) return bindingsPath;
             }
 
             Debug.LogError("Could not find valid path for controlBindings;");
-            return returnBindingsPath;
+            return "";
         }
-        
-        public static HashSet<string> controlBindingsPaths = new HashSet<string>();
+
+        /// <summary>
+        /// Finds the file for a preset: the highest {preset}.{major}.{minor}.binds in the user's folder,
+        /// otherwise the built-in {preset}.binds.
+        /// </summary>
+        /// <remarks>
+        /// The game leaves the old file behind when it moves to a new version, so older files are out of date.
+        /// </remarks>
+        internal static string FindBindingsFile(string customFolder, string controlSchemesFolder, string presetName)
+        {
+            if (Directory.Exists(customFolder))
+            {
+                var fileNamePattern = new Regex("^" + Regex.Escape(presetName) + @"\.(\d+)\.(\d+)\.binds$", RegexOptions.IgnoreCase);
+
+                string newest = Directory.GetFiles(customFolder)
+                    .Select(path => (path, match: fileNamePattern.Match(Path.GetFileName(path))))
+                    .Where(file => file.match.Success)
+                    .OrderByDescending(file => int.Parse(file.match.Groups[1].Value))
+                    .ThenByDescending(file => int.Parse(file.match.Groups[2].Value))
+                    .Select(file => file.path)
+                    .FirstOrDefault();
+
+                if (newest != null) return newest;
+            }
+
+            if (string.IsNullOrEmpty(controlSchemesFolder)) return null;
+
+            string builtIn = Path.Combine(controlSchemesFolder, presetName + ".binds");
+            return File.Exists(builtIn) ? builtIn : null;
+        }
+
         public static HashSet<string> startPresetPaths = new HashSet<string>();
 
     }  

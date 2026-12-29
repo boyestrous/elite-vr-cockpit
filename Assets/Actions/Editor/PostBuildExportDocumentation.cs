@@ -26,7 +26,6 @@ namespace EVRC.Core.Actions.Editor
             var DocFiles = new string[]
             {
                 "LICENSE.md",
-                "Custom.4.0.binds",
                 "SOURCE.md",
                 "GETTING-STARTED.md",
                 "OCULUS-WORKAROUND.md",
@@ -56,6 +55,23 @@ namespace EVRC.Core.Actions.Editor
             {
                 CopyAndBuildMarkdown(Path.Combine(Application.dataPath, "Documentation", filename), filename);
                 Debug.LogFormat("Copied {0} to root as html/md", filename);
+            }
+
+            // The overlay loads these at runtime from Application.dataPath, which is "{exe name}_Data" in a build
+            var RuntimeFiles = new string[]
+            {
+                Path.GetFileName(Paths.BindingsTemplatePath),
+                Path.GetFileName(Paths.OverlayStateTemplatePath),
+            };
+            var runtimeDocsDir = Path.Combine(buildDir, Path.GetFileNameWithoutExtension(report.summary.outputPath) + "_Data", "Documentation");
+            Directory.CreateDirectory(runtimeDocsDir);
+
+            foreach (var filename in RuntimeFiles)
+            {
+                var fromPath = Path.Combine(Application.dataPath, "Documentation", filename);
+                File.Copy(fromPath, Path.Combine(runtimeDocsDir, filename), true);
+                File.Copy(fromPath, Path.Combine(buildDir, filename), true);
+                Debug.LogFormat("Copied {0} to root and {1}", filename, runtimeDocsDir);
             }
 
             foreach ((string fromPath, string toName) in SpecialFiles)

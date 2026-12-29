@@ -110,9 +110,8 @@ namespace EVRC.Core
                 {
                     eliteDangerousState.processDirectory = Path.GetDirectoryName(p.MainModule?.FileName);
 
-                    // Add this path to the list of places to search for control bindings configurations
-                    Paths.controlBindingsPaths.Add(Path.Combine(eliteDangerousState.processDirectory, "ControlSchemes", Paths.BindingNameFromStartPreset + ".binds"));
-                    
+                    // Built-in presets live next to the game executable
+                    Paths.ControlSchemesFolder = Path.Combine(eliteDangerousState.processDirectory, "ControlSchemes");
                 }
                 SetIsEliteDangerousRunning(isEliteDangerous);
             }
