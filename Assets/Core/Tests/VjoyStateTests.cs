@@ -8,12 +8,12 @@ using EVRC.Core;
 
 public class VjoyStateTests
 {
-    private VJoyState vJoyState;
+    private vJoyState vJoyState;
 
     [SetUp]
     public void Setup()
     {
-        vJoyState = ScriptableObject.CreateInstance<VJoyState>();
+        vJoyState = ScriptableObject.CreateInstance<vJoyState>();
     }
 
 
@@ -34,7 +34,7 @@ public class VjoyStateTests
     [Test]
     public void GetHelpText_NotInstalled_TellsUserToInstall()
     {
-        StringAssert.Contains("Install vJoy", VJoyState.GetHelpText(VJoyStatus.NotInstalled));
+        StringAssert.Contains("Install vJoy", vJoyState.GetHelpText(VJoyStatus.NotInstalled));
     }
 
     [Test]
@@ -43,7 +43,7 @@ public class VjoyStateTests
         foreach (VJoyStatus status in System.Enum.GetValues(typeof(VJoyStatus)))
         {
             bool isProblem = status != VJoyStatus.Unknown && status != VJoyStatus.Ready;
-            Assert.AreEqual(isProblem, VJoyState.GetHelpText(status).Length > 0, status.ToString());
+            Assert.AreEqual(isProblem, vJoyState.GetHelpText(status).Length > 0, status.ToString());
         }
     }
 }

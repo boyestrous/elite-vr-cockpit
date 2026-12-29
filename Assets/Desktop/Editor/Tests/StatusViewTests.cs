@@ -88,7 +88,7 @@ public class StatusViewTests
         string startText = label.text;
 
         // Create a GameState object. This object is defined to have a single response to the expected method
-        VJoyState gameState = ScriptableObject.CreateInstance<VJoyState>();
+        vJoyState gameState = ScriptableObject.CreateInstance<vJoyState>();
         gameState.vJoyStatus = VJoyStatus.NotInstalled;
 
         // Create a new StatusView Instance
