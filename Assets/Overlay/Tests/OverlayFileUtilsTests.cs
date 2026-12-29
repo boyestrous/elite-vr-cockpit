@@ -64,6 +64,21 @@ public class OverlayFileUtilsTests
     }
 
     /// <summary>
+    /// The template is the cockpit a new user gets, so it needs a throttle, a joystick and some buttons.
+    /// </summary>
+    [Test]
+    public void TemplateFile_HasDefaultCockpit()
+    {
+        SavedStateFile template = OverlayFileUtils.Load(Paths.OverlayStateTemplatePath);
+        List<string> keys = new List<string>();
+        foreach (SavedGameObject location in template.staticLocations) keys.Add(location.key);
+
+        CollectionAssert.Contains(keys, "shipThrottle");
+        CollectionAssert.Contains(keys, "shipJoystick");
+        Assert.IsNotEmpty(template.controlButtons);
+    }
+
+    /// <summary>
     /// Should not return any .json file, if that file doesn't have a "version" key. This should prevent any non-overlay files from being returned.
     /// </summary>
     [Test]

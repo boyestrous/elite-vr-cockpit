@@ -120,12 +120,13 @@ namespace EVRC.Core.Overlay
         }
 
         /// <summary>
-        /// Copy the template file (from default location) to the default location
+        /// Create a layout with the default control positions, but none of the default buttons
         /// </summary>
         public static void CreateBlankSavedStateFile(string filename)
         {
-            string dest = Path.Combine(Application.persistentDataPath, filename);
-            CopyTemplateFile(dest);
+            SavedStateFile blank = Load(Paths.OverlayStateTemplatePath);
+            blank.controlButtons = new SavedControlButton[0];
+            WriteToFile(blank, filename);
         }
 
 
@@ -136,7 +137,7 @@ namespace EVRC.Core.Overlay
         private static void CopyTemplateFile(string destination)
         {
             File.Copy(Paths.OverlayStateTemplatePath, destination);
-            Debug.Log($"Created new blank SavedState File at: {destination}");
+            Debug.Log($"Created default SavedState File at: {destination}");
         }
 
         internal static SavedStateFile Load(string path)
