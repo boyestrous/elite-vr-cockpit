@@ -4,6 +4,7 @@ Thank you for your interest in contributing to Elite VR Cockpit! We welcome cont
 ## How to Contribute
 0. Check out the [Project Notes](#specific-notes-about-this-project) and [2023 Overhaul Notes](#2023-overhaul), so you understand the general setup of this project (work-in-progress)
 1. Fork the repository and clone it to your local machine.
+    - Open the project in Unity 2021.3.22f1, then run `Window > TextMeshPro > Import TMP Essential Resources`. Git ignores that folder, and the in-VR text needs its fonts and shaders.
 2. Create a new branch for your changes: `git checkout -b feature/your-feature-name`
 3. Make your changes and ensure that your code follows the project's coding conventions and style guidelines.
 4. Write unit tests if required - See [Unit Test Conventions](#unit-test-conventions) for more details
