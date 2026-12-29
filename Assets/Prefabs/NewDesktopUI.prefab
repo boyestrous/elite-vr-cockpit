@@ -707,6 +707,7 @@ MonoBehaviour:
   preChecks: []
   errorIconTexture: {fileID: 2800000, guid: 0ce3f8efc40a73145834dcd72d8a7c03, type: 3}
   errorIconColor: {r: 1, g: 0.37465727, b: 0, a: 1}
+  vJoyState: {fileID: 11400000, guid: 6e76b948f29825342b2ade83571d5cb9, type: 2}
   startStopButton: {fileID: 0}
   parentUIDocument: {fileID: 0}
   tabsWithErrors: []

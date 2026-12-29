@@ -31,5 +31,19 @@ public class VjoyStateTests
         }
     }
 
-      
+    [Test]
+    public void GetHelpText_NotInstalled_TellsUserToInstall()
+    {
+        StringAssert.Contains("Install vJoy", VJoyState.GetHelpText(VJoyStatus.NotInstalled));
+    }
+
+    [Test]
+    public void GetHelpText_ExistsForEveryProblemStatus()
+    {
+        foreach (VJoyStatus status in System.Enum.GetValues(typeof(VJoyStatus)))
+        {
+            bool isProblem = status != VJoyStatus.Unknown && status != VJoyStatus.Ready;
+            Assert.AreEqual(isProblem, VJoyState.GetHelpText(status).Length > 0, status.ToString());
+        }
+    }
 }
