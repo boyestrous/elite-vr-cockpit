@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.XR;
 using Valve.VR;
 
@@ -40,12 +40,10 @@ namespace EVRC.Core.Overlay
         }
 
         /// <summary>
-        /// SteamVR's recenter can move only the standing position, which leaves the seated height where it was.
-        /// The cockpit is seated, so move the seated position to the headset as well.
+        /// SteamVR's own recenter moves the seated position too, but only sends the standing event.
         /// </summary>
         private void OnStandingZeroPoseReset(VREvent_t ev)
         {
-            OpenVR.Chaperone?.ResetZeroPose(ETrackingUniverseOrigin.TrackingUniverseSeated);
             RecalculateOrigin();
         }
 
