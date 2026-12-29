@@ -67,6 +67,8 @@ namespace EVRC.Core
             {
                 controlBindingsState.buttonBindings.Clear();
                 controlBindingsState.ready = false;
+                Debug.LogWarning($"No Elite Dangerous bindings were found in {bindingsPath}. "
+                    + "Press \"Use Default?\" on the Bindings tab, or save your controls in the game's options and press \"Check Again\".");
                 return;
             }
 
@@ -86,11 +88,8 @@ namespace EVRC.Core
         {
             UnwatchControlBindings();
 
-            if (!Directory.Exists(bindingsPath))
-            {
-                Debug.LogWarning($"Bindings folder does not exist yet: {bindingsPath}");
-                return;
-            }
+            // The folder doesn't exist until controls are first saved. LoadControlBindings has already warned about it.
+            if (!Directory.Exists(bindingsPath)) return;
 
             Debug.LogFormat($"Watching for changes to control bindings in {bindingsPath}");
 

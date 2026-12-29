@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - Update the recommended bindings to EVRC.4.2.binds, and include them in the release so the replace button works
 - Use the ship preset when General, Ship, SRV and On Foot use different presets
 - Switching presets no longer needs a restart of the overlay
-- Fix an error on launch when no bindings file can be found
+- Fix an error on launch when no bindings file can be found, and explain on the Bindings tab how to fix it
 
 ## [0.9.5] - 2023-08-07
 - FSS Mode now completely operational

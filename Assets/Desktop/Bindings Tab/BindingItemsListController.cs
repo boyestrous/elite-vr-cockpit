@@ -99,6 +99,8 @@ namespace EVRC.Desktop
             validToggleElement.RegisterValueChangedCallback(OnValidToggleChange);
             errorsToggleElement.RegisterValueChangedCallback(OnErrorsToggleChange);
             reloadButtonElement.RegisterCallback<ClickEvent>(OnReloadButtonPressed);
+            // The Reload button is hidden along with the list when there are no bindings
+            root.Q<Button>("check-bindings-button").clicked += requestBindingsReloadEvent.Raise;
 
             
             List<BindingItem> notLoadedList = new List<BindingItem>();

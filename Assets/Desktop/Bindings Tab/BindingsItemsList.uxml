@@ -24,6 +24,7 @@
         <ui:ListView focusable="true" name="required-bindings-list" show-alternating-row-backgrounds="ContentOnly" reorderable="true" header-title="Placeholder List Header Title" show-bound-collection-size="false" style="min-height: 300px; min-width: 250px; padding-top: 15px; width: 100%; height: 90%;" />
     </ui:VisualElement>
     <ui:VisualElement name="NoBindingsView" style="margin-top: 30px; display: none;">
-        <ui:Label text="No bindings were found. You may need to launch the game for the first time to generate the base bindings." display-tooltip-when-elided="true" name="message" style="font-size: 20px; -unity-font-style: bold; white-space: normal; -unity-text-align: upper-center;" />
+        <ui:Label text="No Elite Dangerous bindings were found. Press &quot;Use Default?&quot; above to use the recommended EVRC bindings. To use your own, open the game, change a control in Options &gt; Controls and apply it, then press Check Again." display-tooltip-when-elided="true" name="message" style="font-size: 20px; -unity-font-style: bold; white-space: normal; -unity-text-align: upper-center;" />
+        <ui:Button text="Check Again" display-tooltip-when-elided="true" name="check-bindings-button" style="align-self: center; margin-top: 15px;" />
     </ui:VisualElement>
 </ui:UXML>

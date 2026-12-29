@@ -81,7 +81,7 @@ namespace EVRC.Core
                 }
             }
 
-            Debug.LogError("Could not find valid path for StartPreset");
+            // Normal on a new install. The game writes this file when controls are first saved.
             return returnStartPresetPath;
         }
 
@@ -174,7 +174,6 @@ namespace EVRC.Core
                 if (bindingsPath != null) return bindingsPath;
             }
 
-            Debug.LogError("Could not find valid path for controlBindings;");
             return "";
         }
 
