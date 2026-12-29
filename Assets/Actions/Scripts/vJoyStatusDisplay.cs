@@ -18,7 +18,7 @@ namespace EVRC.Core.Actions
         public GameObject deviceNotAquired;
 
         [Header("State Objects")]
-        public VJoyState vJoystate;
+        public vJoyState vJoystate;
 
         private void OnEnable()
         {

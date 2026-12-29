@@ -13,7 +13,7 @@ namespace EVRC.Desktop
 
         [SerializeField] private EliteDangerousState eliteDangerousState;
         [SerializeField] private ControlBindingsState controlBindingsState;
-        [SerializeField] private VJoyState vjoyState;
+        [SerializeField] private vJoyState vjoyState;
         [SerializeField] private LogState logState;
 
         // VisualElements

@@ -16,7 +16,7 @@ namespace EVRC.Core.Actions
     {
         public MapPositionController mapCameraController;
         public ControlBindingsState controlBindingsState;
-        public MapUiController mapUIController;
+        public MapUIController mapUIController;
 
         private ActionsControllerPressManager actionsPressManager;
 

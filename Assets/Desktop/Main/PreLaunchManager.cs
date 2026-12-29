@@ -15,7 +15,7 @@ namespace EVRC.Desktop
         public Texture2D errorIconTexture;
         public Color errorIconColor;
         [Description("Used to block the start button until vJoy is installed")]
-        [SerializeField] VJoyState vJoyState;
+        [SerializeField] vJoyState vJoyState;
         
 
 
@@ -69,7 +69,7 @@ namespace EVRC.Desktop
         /// </summary>
         private void OnVJoyStatusChanged()
         {
-            string helpText = VJoyState.GetHelpText(vJoyState.vJoyStatus);
+            string helpText = vJoyState.GetHelpText(vJoyState.vJoyStatus);
             root.Q<Label>("vjoy-notice-text").text = helpText;
             vJoyNotice.style.display = helpText.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 

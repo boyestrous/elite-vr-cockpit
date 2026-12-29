@@ -14,7 +14,7 @@ namespace EVRC.Core.Actions
      */
     public class vJoyInterface : MonoBehaviour
     {
-        public VJoyState vJoyState;
+        public vJoyState vJoyState;
         public GameEvent vJoyStatusChange;
         public static SteamVR_Events.Event<VJoyStatus> VJoyStatusChange = new SteamVR_Events.Event<VJoyStatus>();
 
@@ -86,7 +86,7 @@ namespace EVRC.Core.Actions
         {
             currentStatus = status;
 
-            string helpText = VJoyState.GetHelpText(status);
+            string helpText = vJoyState.GetHelpText(status);
             if (helpText.Length > 0)
             {
                 Debug.LogError(helpText, this);

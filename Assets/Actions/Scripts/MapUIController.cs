@@ -8,7 +8,7 @@ namespace EVRC.Core.Actions
     using Direction = ActionsController.Direction;
     using static KeyboardInterface;
 
-    public class MapUiController : MonoBehaviour, IMapControlScript
+    public class MapUIController : MonoBehaviour, IMapControlScript
     {
         public ControlBindingsState controlBindingsState;
         

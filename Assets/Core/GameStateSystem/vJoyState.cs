@@ -4,7 +4,8 @@ using UnityEngine;
 namespace EVRC.Core
 {
     [CreateAssetMenu(menuName = Constants.STATE_OBJECT_PATH + "/vJoy State"), System.Serializable]
-    public class VJoyState : GameState
+    // Unity only links this script to its assets if the class name matches the file name exactly, including case
+    public class vJoyState : GameState
     {
         public VJoyStatus vJoyStatus = VJoyStatus.Unknown;
 
