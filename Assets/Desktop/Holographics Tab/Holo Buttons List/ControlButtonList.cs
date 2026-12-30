@@ -110,7 +110,7 @@ namespace EVRC.Desktop
                 (item.userData as ControlButtonDisplay).SetButtonData(sourceList[index]);
             };
 
-            listView.onSelectionChange += (IEnumerable<object> selectedItems) =>
+            listView.selectionChanged += (IEnumerable<object> selectedItems) =>
             {
                 // Hide all (clear out previous)
                 var allActionsContainers = listView.Query<VisualElement>("actions-container").ToList();

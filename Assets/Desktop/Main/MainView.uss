@@ -194,7 +194,7 @@
 }
 
 .stopIcon {
-    background-image: url('project://database/Packages/com.unity.collab-proxy/Editor/PlasticSCM/Assets/Images/d_iconclosebutton@2x.png?fileID=2800000&guid=0525793900d728a42936791a8a6de63b&type=3#d_iconclosebutton@2x');
+    background-image: url('project://database/Assets/Desktop/Icons/CloseIcon.png?fileID=2800000&guid=0e8a5ac25724415181926c3f2b4a716f&type=3#CloseIcon');
     width: 24px;
     height: 24px;
     -unity-background-image-tint-color: rgb(229, 14, 5);

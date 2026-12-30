@@ -125,7 +125,7 @@ namespace EVRC.Desktop
             //Debug.Log($"Pointer Down event detected on modal header in {gameObject.name} ({GetType().Name})");
             isDragging = true;
             originalMousePosition = evt.position;
-            originalElementPosition = modalUI.transform.position;
+            originalElementPosition = modalUI.resolvedStyle.translate;
             root.CaptureMouse();
             //Debug.Log("PointerDown - Mouse Captured");
         }
@@ -137,7 +137,7 @@ namespace EVRC.Desktop
             {
                 Vector2 delta = (Vector2)evt.position - originalMousePosition;
                 Vector3 newPosition = (Vector3)originalElementPosition + new Vector3(delta.x, delta.y, 0);
-                modalUI.transform.position = newPosition;
+                modalUI.style.translate = new Translate(newPosition.x, newPosition.y);
                 //Debug.Log($"   -------> isDragging: {originalElementPosition + delta}");
             }
         }

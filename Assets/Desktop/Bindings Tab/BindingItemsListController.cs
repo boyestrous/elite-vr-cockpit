@@ -135,7 +135,7 @@ namespace EVRC.Desktop
                 // Update the selected item of the ListView
                 bindingsListView.selectedIndex = index;
 
-                // Manually invoke the onSelectionChange method
+                // Manually invoke the selectionChanged method
                 LaunchFixBindingModal(clickedBindingName);
             }
         }
@@ -491,7 +491,7 @@ namespace EVRC.Desktop
                 return newListEntry;
             };
 
-            bindingsListView.onSelectionChange += (IEnumerable<object> selections) =>
+            bindingsListView.selectionChanged += (IEnumerable<object> selections) =>
             {             
                 selectedItem = selections.FirstOrDefault() as BindingItem;
                 Debug.Log($"selected Item: {selectedItem.name}");

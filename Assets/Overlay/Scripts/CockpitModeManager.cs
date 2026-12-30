@@ -12,13 +12,13 @@ namespace EVRC
 
         internal void OnEnable()
         {
-            modeAnchors = FindObjectsOfType<CockpitModeAnchor>(true).ToList();
+            modeAnchors = FindObjectsByType<CockpitModeAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToList();
         }
 
         public void Clear()
         {
             // Anchors are dynamically added, so we need to re-acquire the list of anchors to be able to remove all the targets
-            modeAnchors = FindObjectsOfType<CockpitModeAnchor>(true).ToList();
+            modeAnchors = FindObjectsByType<CockpitModeAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToList();
 
             foreach (CockpitModeAnchor anchor in modeAnchors)
             {
