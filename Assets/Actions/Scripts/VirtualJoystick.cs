@@ -46,12 +46,37 @@ namespace EVRC.Core.Actions
                     Mathf.Abs(Yaw) < deadZone ? 0f : Yaw);
             }
 
+            /**
+             * Returns a new StickAxis where no axis is further than maxDegrees from the center
+             */
+            public StickAxis WithLimit(float maxDegrees)
+            {
+                return new StickAxis(
+                    Mathf.Clamp(Pitch, -maxDegrees, maxDegrees),
+                    Mathf.Clamp(Roll, -maxDegrees, maxDegrees),
+                    Mathf.Clamp(Yaw, -maxDegrees, maxDegrees));
+            }
+
+            /**
+             * The rotation of an upright stick held at these angles: +Pitch leans it forward, +Roll leans it right,
+             * and +Yaw twists it to the right.
+             * @note This order matches how the angles are read from the controller, so the stick follows the hand
+             */
+            public Quaternion ToStickRotation()
+            {
+                return Quaternion.AngleAxis(-Roll, Vector3.forward)
+                    * Quaternion.AngleAxis(Pitch, Vector3.right)
+                    * Quaternion.AngleAxis(Yaw, Vector3.up);
+            }
+
             public override string ToString()
             {
                 return string.Format("(Pitch: {0}, Roll: {1}, Yaw: {2})", Pitch, Roll, Yaw);
             }
         }
 
+        [Tooltip("The visible part of the joystick. Its origin is the point that the stick tilts and twists around")]
+        public Transform handle;
         public VirtualJoystickButtons buttons;
         public OverlayEditLockState editLockedState;
         private ControllerInteractionPoint attachedInteractionPoint;
@@ -119,7 +144,24 @@ namespace EVRC.Core.Actions
                 }
 
                 vJoyInterface.instance?.SetVirtualJoystick(StickAxis.Zero);
+                SetHandle(StickAxis.Zero);
             }
+        }
+
+        /**
+         * Tilt and twist the visible stick to match what the game receives
+         */
+        private void SetHandle(StickAxis axis)
+        {
+            if (handle == null) return;
+
+            var output = vJoyInterface.instance;
+            if (output != null)
+            {
+                axis = axis.WithDeadzone(output.joystickDeadzoneDegrees).WithLimit(output.joystickMaxDegrees);
+            }
+
+            handle.localRotation = axis.ToStickRotation();
         }
 
         void Update()
@@ -131,6 +173,7 @@ namespace EVRC.Core.Actions
             var axis = new StickAxis(rotationPoint.localEulerAngles);
 
             vJoyInterface.instance?.SetVirtualJoystick(axis);
+            SetHandle(axis);
         }
     }
 }
