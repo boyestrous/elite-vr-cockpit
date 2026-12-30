@@ -6,6 +6,7 @@ namespace EVRC.Core.Overlay
 {
     /// <summary>
     /// A holographic object with real depth. Shows any mesh, using this object's position, rotation and scale.
+    /// Child objects with a MeshFilter are shown as parts of the same object, so a detailed model needs one overlay.
     /// </summary>
     /// <remarks>
     /// SteamVR overlays are always flat, so this draws the mesh once for each eye and gives SteamVR both pictures
@@ -28,6 +29,12 @@ namespace EVRC.Core.Overlay
         private RenderTexture renderTexture;
         private Material material;
         private CommandBuffer commands;
+        private MeshFilter[] parts = new MeshFilter[0];
+
+        private void OnEnable()
+        {
+            parts = GetComponentsInChildren<MeshFilter>();
+        }
 
         protected override void Update()
         {
@@ -38,7 +45,7 @@ namespace EVRC.Core.Overlay
                 return;
             }
 
-            if (mesh == null || !HmdEyes.Refresh()) return;
+            if (!TryGetBounds(out var bounds) || !HmdEyes.Refresh()) return;
 
             if (handle == OpenVR.k_ulOverlayHandleInvalid)
             {
@@ -50,8 +57,8 @@ namespace EVRC.Core.Overlay
             }
 
             var o = new OverlayUtils.OverlayHelper(handle);
-            var center = transform.TransformPoint(mesh.bounds.center);
-            var radius = Vector3.Scale(mesh.bounds.extents, transform.lossyScale).magnitude;
+            var center = transform.TransformPoint(bounds.center);
+            var radius = Vector3.Scale(bounds.extents, transform.lossyScale).magnitude;
             var eyeSeparation = Vector3.Distance(HmdEyes.Left, HmdEyes.Right);
 
             if (!OverlayStereoView.TryCreate(center, radius, HmdEyes.HeadPosition, HmdEyes.HeadUp, eyeSeparation,
@@ -70,6 +77,37 @@ namespace EVRC.Core.Overlay
             o.SetTransformAbsolute(ETrackingUniverseOrigin.TrackingUniverseStanding,
                 new SteamVR_Utils.RigidTransform(view.center, Quaternion.LookRotation(view.forward, view.up)));
             o.Show();
+        }
+
+        /// <summary>
+        /// Get the box around the mesh and all of its parts, relative to this object
+        /// </summary>
+        private bool TryGetBounds(out Bounds bounds)
+        {
+            bounds = mesh != null ? mesh.bounds : default;
+            var found = mesh != null;
+
+            foreach (var part in parts)
+            {
+                if (part == null || part.sharedMesh == null) continue;
+
+                var toLocal = transform.worldToLocalMatrix * part.transform.localToWorldMatrix;
+                var partBounds = part.sharedMesh.bounds;
+                for (var i = 0; i < 8; i++)
+                {
+                    var corner = partBounds.center + Vector3.Scale(partBounds.extents,
+                        new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    var point = toLocal.MultiplyPoint3x4(corner);
+                    if (!found)
+                    {
+                        bounds = new Bounds(point, Vector3.zero);
+                        found = true;
+                    }
+                    bounds.Encapsulate(point);
+                }
+            }
+
+            return found;
         }
 
         private bool Render(OverlayStereoView view)
@@ -98,9 +136,19 @@ namespace EVRC.Core.Overlay
             commands.SetViewport(new Rect(x, 0, pxPerEye, pxPerEye));
             commands.SetViewProjectionMatrices(view.GetViewMatrix(eyePosition), view.GetProjectionMatrix(eyePosition));
             commands.SetGlobalVector(EyePositionId, eyePosition);
-            for (var i = 0; i < mesh.subMeshCount; i++)
+            DrawMesh(mesh, transform);
+            foreach (var part in parts)
             {
-                commands.DrawMesh(mesh, transform.localToWorldMatrix, material, i, 0);
+                if (part != null) DrawMesh(part.sharedMesh, part.transform);
+            }
+        }
+
+        private void DrawMesh(Mesh partMesh, Transform partTransform)
+        {
+            if (partMesh == null) return;
+            for (var i = 0; i < partMesh.subMeshCount; i++)
+            {
+                commands.DrawMesh(partMesh, partTransform.localToWorldMatrix, material, i, 0);
             }
         }
 
