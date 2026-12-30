@@ -5,7 +5,6 @@
 //=============================================================================
 
 using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
 
 namespace Valve.VR.InteractionSystem
@@ -23,9 +22,13 @@ namespace Valve.VR.InteractionSystem
 			{
 				if ( _instance == null )
 				{
+#if UNITY_2023_1_OR_NEWER
+                    _instance = GameObject.FindFirstObjectByType<DebugUI>();
+#else
 					_instance = GameObject.FindObjectOfType<DebugUI>();
-				}
-				return _instance;
+#endif
+                }
+                return _instance;
 			}
 		}
 

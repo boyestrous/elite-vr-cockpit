@@ -24,20 +24,38 @@ namespace Valve.VR
         // to activate it in the process.
         public static bool active { get { return _instance != null; } }
 
+        private static bool? isSupported = null;
+
         // Set this to false to keep from auto-initializing when calling SteamVR.instance.
         private static bool _enabled = true;
         public static bool enabled
         {
             get
             {
-#if UNITY_2020_1_OR_NEWER || OPENVR_XR_API
-                if (XRSettings.supportedDevices.Length == 0)
-                    enabled = false;
-#else
-                if (!XRSettings.enabled && !isStandalone)
-                    enabled = false;
-#endif
-                return _enabled;
+                if (_enabled && isStandalone)
+                    return true;
+
+                if (_enabled)
+                {
+                    if (isSupported == null)
+                    {
+                        string[] supportedDevices = XRSettings.supportedDevices;
+                        for (int index = 0; index < supportedDevices.Length; index++)
+                        {
+                            if (supportedDevices[index].Contains("OpenVR"))
+                            {
+                                isSupported = true;
+                            }
+                        }
+                        if (isSupported == null)
+                        {
+                            isSupported = false;
+                        }
+                    }
+                    return isSupported.Value;
+                }
+
+                return false;
             }
             set
             {
@@ -88,8 +106,25 @@ namespace Valve.VR
         }
 
         public static InitializedStates initializedState = InitializedStates.None;
-
         public static bool isStandalone { get; private set; } = false;
+
+        /**
+         * Initializes SteamVR in standalone mode without 
+         * This mode is intended for overlays that do not use Unity's XR rendering.
+         */
+        public static void InitializeStandalone(EVRApplicationType applicationType, string pchStartupInfo = "")
+        {
+            var error = EVRInitError.None;
+            OpenVR.Init(ref error, applicationType, pchStartupInfo);
+            if (error != EVRInitError.None)
+            {
+                ReportError(error);
+            }
+
+            isStandalone = true;
+
+            Initialize(false);
+        }
 
         public static void Initialize(bool forceUnityVRMode = false)
         {
@@ -112,24 +147,6 @@ namespace Valve.VR
                 SteamVR_Behaviour.Initialize(forceUnityVRMode);
         }
 
-        /**
-         * Initializes SteamVR in standalone mode without 
-         * This mode is intended for overlays that do not use Unity's XR rendering.
-         */
-        public static void InitializeStandalone(EVRApplicationType applicationType, string pchStartupInfo = "")
-        {
-            var error = EVRInitError.None;
-            OpenVR.Init(ref error, applicationType, pchStartupInfo);
-            if (error != EVRInitError.None)
-            {
-                ReportError(error);
-            }
-
-            isStandalone = true;
-
-            Initialize(false);
-        }
-
         public static bool usingNativeSupport
         {
             get { return XRDevice.GetNativePtr() != System.IntPtr.Zero; }
@@ -144,8 +161,9 @@ namespace Valve.VR
 #if OPENVR_XR_API
             errorLog += "Please verify that you have SteamVR installed, your hmd is functioning, and OpenVR Loader is checked in the XR Plugin Management section of Project Settings.";
 #else
-            if (!isStandalone) {
 
+            if (!isStandalone)
+            {
                 if (XRSettings.enabled == false)
                     errorLog += "VR may be disabled in player settings. Go to player settings in the editor and check the 'Virtual Reality Supported' checkbox'. ";
                 if (XRSettings.supportedDevices != null && XRSettings.supportedDevices.Length > 0)
@@ -159,7 +177,8 @@ namespace Valve.VR
                 {
                     errorLog += "You have no SDKs in your Player Settings list of supported virtual reality SDKs. Add OpenVR to it. ";
                 }
-                errorLog += "To force OpenVR initialization call SteamVR.Initialize(true). ";
+
+                errorLog += "To attempt to force OpenVR initialization call SteamVR.Initialize(true). ";
             }
 #endif
 
@@ -741,7 +760,9 @@ namespace Valve.VR
                 case UnityEngine.Rendering.GraphicsDeviceType.OpenGL2:
 #endif
                 case UnityEngine.Rendering.GraphicsDeviceType.OpenGLCore:
+#if (!UNITY_2023_1_OR_NEWER)
                 case UnityEngine.Rendering.GraphicsDeviceType.OpenGLES2:
+#endif
                 case UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3:
                     textureType = ETextureType.OpenGL;
                     break;

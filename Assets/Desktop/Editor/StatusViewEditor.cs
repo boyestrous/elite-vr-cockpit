@@ -2,9 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using System.Reflection;
 using System.Linq;
-using UnityEngine.Analytics;
 using UnityEngine.UIElements;
-using Mono.Cecil.Cil;
 using System.Collections.Generic;
 
 namespace EVRC.Desktop
