@@ -25,14 +25,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1378709862710090}
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.025, y: 0.1, z: 0.025}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4268976839831782}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &114025830676859320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42,14 +42,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1378709862710090}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f77b7b9ef7373049bf59f7f0a781d26, type: 3}
+  m_Script: {fileID: 11500000, guid: 995e82fef2c04be382843839ff25fcfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   id: 
   size: 0.2
   texture: {fileID: 0}
-  pxWidth: 200
-  pxHeight: 1
+  mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  pxPerEye: 512
 --- !u!114 &1588275420605520287
 MonoBehaviour:
   m_ObjectHideFlags: 0

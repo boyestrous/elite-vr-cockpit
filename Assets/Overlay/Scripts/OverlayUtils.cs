@@ -241,6 +241,14 @@ namespace EVRC.Core.Overlay
             }
 
             /**
+             * Turn one of the overlay's flags on or off
+             */
+            public void SetFlag(VROverlayFlags flag, bool enabled)
+            {
+                ReportError(overlay.SetOverlayFlag(handle, flag, enabled));
+            }
+
+            /**
              * Set overlay's mouse scale
              */
             public void SetMouseScale(float v0, float v1)

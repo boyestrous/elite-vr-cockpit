@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - Fix an error on launch when no bindings file can be found, and explain on the Bindings tab how to fix it
 - Update the SteamVR plugin to 2.8.5b and its OpenVR package to 1.2.4, to prepare for Unity 6.3
 - Move the project from Unity 2021.3 to Unity 6.3 LTS
+- The holographic joystick is now a 3D cylinder instead of a flat line. The new HolographicMesh component can show any mesh this way
 
 ## [0.9.5] - 2023-08-07
 - FSS Mode now completely operational
