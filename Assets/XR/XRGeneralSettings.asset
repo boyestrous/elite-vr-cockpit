@@ -28,7 +28,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Standalone Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: 3293592226446722907}
+  m_Manager: {fileID: 3293592226446722907}
   m_InitManagerOnStart: 0
 --- !u!114 &-4317486586545202194
 MonoBehaviour:
@@ -74,12 +74,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2dc886499c26824283350fa532d087d, type: 3}
   m_Name: XRGeneralSettings
   m_EditorClassIdentifier: 
-  Keys: 010000000d0000000700000004000000
-  Values:
-  - {fileID: -8947760093551166720}
-  - {fileID: 8140684342430944265}
-  - {fileID: 1546688989864376226}
-  - {fileID: 4288356286823433477}
+  Keys: 
+  Values: []
+  m_SettingsPerBuildTarget:
+  - buildTarget: 1
+    settings: {fileID: -8947760093551166720}
+  - buildTarget: 13
+    settings: {fileID: 8140684342430944265}
+  - buildTarget: 7
+    settings: {fileID: 1546688989864376226}
+  - buildTarget: 4
+    settings: {fileID: 4288356286823433477}
 --- !u!114 &1546688989864376226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,7 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Android Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: -9210397463291496106}
+  m_Manager: {fileID: -9210397463291496106}
   m_InitManagerOnStart: 0
 --- !u!114 &3293592226446722907
 MonoBehaviour:
@@ -123,7 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: iPhone Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: -2171094038987224611}
+  m_Manager: {fileID: -2171094038987224611}
   m_InitManagerOnStart: 0
 --- !u!114 &8140684342430944265
 MonoBehaviour:
@@ -137,5 +142,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: WebGL Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: -4317486586545202194}
+  m_Manager: {fileID: -4317486586545202194}
   m_InitManagerOnStart: 0
