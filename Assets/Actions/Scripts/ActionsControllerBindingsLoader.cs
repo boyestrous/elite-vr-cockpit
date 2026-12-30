@@ -61,6 +61,9 @@ namespace EVRC.Core.Actions
         private void OnDisable()
         {
             Events.Initialized.RemoveListener(OnSteamVRInitialized);
+
+            // Turn the bindings off when the overlay stops, so they are set up again on the next start
+            if (gameObject.activeInHierarchy) OnSteamVRInitialized(false);
         }
 
         private void OnSteamVRInitialized(bool initialized)

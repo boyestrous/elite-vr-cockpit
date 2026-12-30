@@ -112,6 +112,13 @@ namespace EVRC.Core.Overlay
                 SteamVR.InitializeStandalone(EVRApplicationType.VRApplication_Overlay);
                 yield return null;
 
+                // SteamVR applies this to the running game as well. Elite is a seated game, so "standing"
+                // (the plugin's default) would lift the player's view above the cockpit.
+                if (OpenVR.Compositor != null)
+                {
+                    SteamVR_Settings.instance.trackingSpace = ETrackingUniverseOrigin.TrackingUniverseSeated;
+                }
+
                 callback?.Invoke();
             }
             else
@@ -126,6 +133,10 @@ namespace EVRC.Core.Overlay
             SteamVR_Events.Initialized.Send(false);
             OpenVR.Shutdown();
             SteamVR.SafeDispose();
+
+            // Make SteamVR look up the controller actions again on the next start
+            SteamVR.initializedState = SteamVR.InitializedStates.None;
+            SteamVR_Input.initialized = false;
 
             DeinitializeLoader();
         }

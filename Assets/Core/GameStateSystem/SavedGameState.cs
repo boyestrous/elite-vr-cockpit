@@ -17,7 +17,9 @@ namespace EVRC.Core
         public List<SavedGameObject> staticLocations;
         public List<SavedControlButton> controlButtons;
         public List<SavedBooleanSetting> booleanSettings; 
-        public bool loaded = false;
+        // Not serialized, so the file is read on every launch. Otherwise the Unity Editor keeps the last
+        // layout in memory between Play sessions, and never notices that the file changed or is missing.
+        [NonSerialized] public bool loaded = false;
 
         public void SwitchFile(string newFileName)
         {
