@@ -7,7 +7,7 @@ namespace EVRC.Desktop
     public class ControlButtonDisplay
     {
         Label m_Name;
-        private IMGUIContainer m_ButtonImage;
+        private VisualElement m_ButtonImage;
         private Button removeButton;
         private Button duplicateButton;
         private ControlButtonList parentList;
@@ -21,7 +21,7 @@ namespace EVRC.Desktop
         public void SetVisualElement(VisualElement visualElement)
         {
             m_Name = visualElement.Q<Label>("button-label");
-            m_ButtonImage = visualElement.Q<IMGUIContainer>("button-image");
+            m_ButtonImage = visualElement.Q<VisualElement>("button-image");
             removeButton = visualElement.Q<Button>("remove-button");
             duplicateButton = visualElement.Q<Button>("duplicate-button");
 

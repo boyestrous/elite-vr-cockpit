@@ -8,14 +8,14 @@ namespace EVRC.Desktop
     public class LogEntryDisplay
     {
         Label m_LogMessage;
-        IMGUIContainer m_LogSprite;
+        VisualElement m_LogSprite;
         //This function retrieves a reference to the 
         //character name label inside the UI element.
 
         public void SetVisualElement(VisualElement visualElement)
         {
             m_LogMessage = visualElement.Q<Label>("log-message");
-            m_LogSprite = visualElement.Q<IMGUIContainer>("log-sprite");
+            m_LogSprite = visualElement.Q<VisualElement>("log-sprite");
         }
 
         public void SetLogData(LogItem logItem)
