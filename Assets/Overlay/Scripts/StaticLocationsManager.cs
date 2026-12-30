@@ -56,7 +56,7 @@ namespace EVRC.Core.Overlay
         {
             registeredObjects.Clear();
 
-            var anchors = FindObjectsOfType<StaticLocationAnchor>(true).ToList();
+            var anchors = FindObjectsByType<StaticLocationAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToList();
             foreach (var anchor in anchors)
             {
                 registeredObjects.Add(new staticLocationKeyTargetMap()

@@ -37,7 +37,7 @@ namespace EVRC.Core.Actions
         {
             get
             {
-                var loader = FindObjectOfType<ActionsControllerBindingsLoader>();
+                var loader = FindFirstObjectByType<ActionsControllerBindingsLoader>();
                 if (loader)
                 {
                     return loader.CurrentController;

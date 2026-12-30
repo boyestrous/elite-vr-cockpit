@@ -99,7 +99,7 @@ namespace EVRC.Desktop
 
             startStopButton = GetComponent<StartStopButton>();
 
-            preChecks = FindObjectsOfType<PreCheck>(true);
+            preChecks = FindObjectsByType<PreCheck>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
             foreach (PreCheck preCheck in preChecks)
             {

@@ -149,7 +149,7 @@ namespace EVRC.Core
         internal void SetRaiseForPanels()
         {
             // Get all CockpitModeAnchor components in the scene
-            CockpitModeAnchor[] anchors = FindObjectsOfType<CockpitModeAnchor>(true);
+            CockpitModeAnchor[] anchors = FindObjectsByType<CockpitModeAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
             // Check the activationGuiFocus field for each CockpitModeAnchor
             foreach (CockpitModeAnchor anchor in anchors)

@@ -12,7 +12,7 @@ namespace EVRC.Desktop
 
         private VisualElement root;
         private Button button;
-        private IMGUIContainer icon;
+        private VisualElement icon;
         private bool running = false;
         private bool preLaunchErrors = true;
 
@@ -29,7 +29,7 @@ namespace EVRC.Desktop
 
             // button and icon references
             button = root.Q<Button>("OpenVRButton");
-            icon = root.Q<IMGUIContainer>("button-icon");
+            icon = root.Q<VisualElement>("button-icon");
 
             // Attach an event listener to the button's onClick event
             button.clicked += OnButtonClick;

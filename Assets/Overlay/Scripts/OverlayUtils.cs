@@ -13,7 +13,7 @@ namespace EVRC.Core.Overlay
 
             if (_instance == null)
             {
-                _instance = UnityEngine.Object.FindObjectOfType<T>();
+                _instance = UnityEngine.Object.FindFirstObjectByType<T>();
 
                 if (_instance == null)
                 {

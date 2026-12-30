@@ -14,12 +14,12 @@ Search the current file for `isStandalone` to find every part:
 
 - `Input/ExampleJSON`
 - `InteractionSystem/Longbow` and `InteractionSystem/Samples`
-- `OpenVRUnityXRPackage/Editor/OpenVRPackageInstaller.cs` and `OpenVRSimpleJSON.cs`
+- `OpenVRUnityXRPackage`. Copy only its `.tgz` file, into the project's `Packages` folder. Unity 6.3 rejects packages stored inside `Assets`
 - `SteamVR_URP_Materials.unitypackage`
 
 ## Check afterwards
 
-- `Packages/manifest.json` points to the new OpenVR `.tgz` file.
+- `Packages/manifest.json` points to the new OpenVR `.tgz` file in `Packages`.
 - `Assets/SteamVR_Resources/Resources/SteamVR_Settings.asset` still has `trackingSpaceOrigin: 0` (seated). The plugin recreates it as standing, which lifts the player's view in the game.
 - The OpenVR settings still use the **Overlay** application type, with **Multi Pass** stereo rendering.
 - **Active Input Handling** in the Player settings is **Input Manager (Old)**. With **Both**, SteamVR 2.8.5b doesn't compile unless the Input System package is installed.

@@ -28,7 +28,7 @@ namespace EVRC.Core
         {
             get
             {
-                return FindObjectOfType<RenderTextureTextCapture>();
+                return FindFirstObjectByType<RenderTextureTextCapture>();
             }
         }
 

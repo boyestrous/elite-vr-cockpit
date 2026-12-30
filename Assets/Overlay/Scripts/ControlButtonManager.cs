@@ -30,7 +30,7 @@ namespace EVRC.Core.Overlay
         internal void OnEnable()
         {
             controlButtons = new List<ControlButton>();
-            cockpitModeAnchors = FindObjectsOfType<CockpitModeAnchor>(true).ToList();
+            cockpitModeAnchors = FindObjectsByType<CockpitModeAnchor>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToList();
             if (parentObject == null) { parentObject = this.gameObject; }
         }
 
