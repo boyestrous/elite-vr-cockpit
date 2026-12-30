@@ -4,7 +4,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
-using UnityEngine.UI.Extensions;
 using static EVRC.Core.Overlay.CockpitModeAnchor;
 
 namespace EVRC.Core.Overlay

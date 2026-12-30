@@ -888,6 +888,24 @@ namespace Valve.VR.InteractionSystem
             hoveringInteractable = closestInteractable;
         }
 
+        public Vector3 GetHoverPosition()
+        {
+            if (useControllerHoverComponent && mainRenderModel != null && mainRenderModel.IsControllerVisibile())
+            {
+                return mainRenderModel.GetControllerPosition(controllerHoverComponent);
+            }
+            else if (useHoverSphere)
+            {
+                return hoverSphereTransform.position;
+            }
+            else if (useFingerJointHover && mainRenderModel != null && mainRenderModel.IsHandVisibile())
+            {
+                return mainRenderModel.GetBonePosition((int)fingerJointHover);
+            }
+
+            return this.transform.position;
+        }
+
         protected virtual bool CheckHoveringForTransform(Vector3 hoverPosition, float hoverRadius, ref float closestDistance, ref Interactable closestInteractable, Color debugColor)
         {
             bool foundCloser = false;
@@ -984,7 +1002,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (noSteamVRFallbackCamera)
             {
-                Ray ray = noSteamVRFallbackCamera.ScreenPointToRay(Input.mousePosition);
+                Ray ray = noSteamVRFallbackCamera.ScreenPointToRay(SteamVR_InputHelper.mousePosition);
 
                 if (attachedObjects.Count > 0)
                 {
@@ -1435,12 +1453,12 @@ namespace Valve.VR.InteractionSystem
 
         public void ShowGrabHint()
         {
-            ControllerButtonHints.ShowButtonHint(this, grabGripAction); //todo: assess
+            ControllerButtonHints.ShowButtonHint(this, grabGripAction);
         }
 
         public void HideGrabHint()
         {
-            ControllerButtonHints.HideButtonHint(this, grabGripAction); //todo: assess
+            ControllerButtonHints.HideTextHint(this, grabGripAction);
         }
 
         public void ShowGrabHint(string text)
@@ -1454,7 +1472,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (noSteamVRFallbackCamera)
                 {
-                    if (Input.GetMouseButtonDown(0))
+                    if (SteamVR_InputHelper.GetMouseButtonDown(0))
                         return explicitType;
                     else
                         return GrabTypes.None;
@@ -1469,7 +1487,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (noSteamVRFallbackCamera)
                 {
-                    if (Input.GetMouseButtonDown(0))
+                    if (SteamVR_InputHelper.GetMouseButtonDown(0))
                         return GrabTypes.Grip;
                     else
                         return GrabTypes.None;
@@ -1490,7 +1508,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (noSteamVRFallbackCamera)
                 {
-                    if (Input.GetMouseButtonUp(0))
+                    if (SteamVR_InputHelper.GetMouseButtonUp(0))
                         return explicitType;
                     else
                         return GrabTypes.None;
@@ -1505,7 +1523,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (noSteamVRFallbackCamera)
                 {
-                    if (Input.GetMouseButtonUp(0))
+                    if (SteamVR_InputHelper.GetMouseButtonUp(0))
                         return GrabTypes.Grip;
                     else
                         return GrabTypes.None;
@@ -1537,7 +1555,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (noSteamVRFallbackCamera)
             {
-                if (Input.GetMouseButton(0))
+                if (SteamVR_InputHelper.GetMouseButton(0))
                     return true;
                 else
                     return false;
@@ -1560,7 +1578,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (noSteamVRFallbackCamera)
             {
-                if (Input.GetMouseButton(0))
+                if (SteamVR_InputHelper.GetMouseButton(0))
                     return true;
                 else
                     return false;
@@ -1588,7 +1606,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (noSteamVRFallbackCamera)
             {
-                if (Input.GetMouseButton(0))
+                if (SteamVR_InputHelper.GetMouseButton(0))
                     return preferred;
                 else
                     return GrabTypes.None;
