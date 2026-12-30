@@ -10,7 +10,7 @@
     "com.unity.timeline": "1.8.13",
     "com.unity.ugui": "1.0.0",
     "com.unity.xr.management": "4.7.0",
-    "com.valvesoftware.unity.openvr": "file:../Assets/SteamVR/OpenVRUnityXRPackage/Editor/com.valvesoftware.unity.openvr-1.2.4.tgz",
+    "com.valvesoftware.unity.openvr": "file:com.valvesoftware.unity.openvr-1.2.4.tgz",
     "com.unity.modules.ai": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0",
     "com.unity.modules.animation": "1.0.0",
